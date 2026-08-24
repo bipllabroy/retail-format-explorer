@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Retail Format Explorer – India</title>
+<style>
+:root{--navy:#17324d;--blue:#2563eb;--light:#f5f7fb;--border:#dbe2ea;--text:#17202a;--muted:#667085;--green:#18864b;--red:#c83b3b}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;color:var(--text);background:var(--light)}
+header{background:linear-gradient(135deg,#17324d,#2563eb);color:#fff;padding:28px 5vw}
+header h1{margin:0 0 8px;font-size:30px}header p{margin:0;opacity:.9}
+nav{background:#fff;border-bottom:1px solid var(--border);display:flex;gap:8px;padding:10px 5vw;position:sticky;top:0;z-index:5;overflow:auto}
+nav button{border:0;background:transparent;padding:10px 14px;border-radius:8px;cursor:pointer;font-weight:600;color:#445}
+nav button.active,nav button:hover{background:#eaf1ff;color:var(--blue)}
+main{max-width:1400px;margin:25px auto;padding:0 20px}.page{display:none}.page.active{display:block}
+.card{background:#fff;border:1px solid var(--border);border-radius:14px;padding:20px;margin-bottom:18px;box-shadow:0 3px 12px rgba(20,40,70,.04)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}.hero{padding:35px;background:#fff;border-radius:16px;border:1px solid var(--border)}
+h2{color:var(--navy)}h3{margin-top:0}.muted{color:var(--muted)}
+.btn{background:var(--blue);color:#fff;border:0;padding:11px 16px;border-radius:8px;cursor:pointer;font-weight:700}.btn.secondary{background:#eaf1ff;color:var(--blue)}.btn.danger{background:#fff0f0;color:var(--red)}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}.filters input,.filters select{padding:10px;border:1px solid var(--border);border-radius:8px;background:#fff}
+.format-card{cursor:pointer;transition:.15s}.format-card:hover{transform:translateY(-2px);border-color:#9dbcfb}
+.badge{display:inline-block;padding:4px 8px;border-radius:999px;background:#eef2ff;color:#3446a5;font-size:12px;font-weight:700;margin:2px}
+.check-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}.check{padding:11px;border:1px solid var(--border);border-radius:8px;background:#fff}
+table{width:100%;border-collapse:collapse;background:#fff}th,td{border:1px solid var(--border);padding:10px;text-align:left;vertical-align:top}th{background:#eef3f8;position:sticky;top:58px}
+.good{color:var(--green);font-weight:700}.bad{color:var(--red);font-weight:700}
+.bar{height:12px;background:#e8edf4;border-radius:99px;overflow:hidden}.bar span{display:block;height:100%;background:#2563eb}
+.metric{display:grid;grid-template-columns:180px 1fr 45px;gap:10px;align-items:center;margin:9px 0}
+.timeline{display:flex;gap:0;overflow:auto}.stage{min-width:190px;padding:18px;border-top:5px solid var(--blue);background:#fff;border-right:1px solid var(--border)}
+.quiz-option{display:block;width:100%;text-align:left;padding:12px;margin:8px 0;border:1px solid var(--border);background:#fff;border-radius:8px;cursor:pointer}.quiz-option:hover{background:#f0f5ff}
+.notice{padding:12px;border-radius:8px;background:#fff7df;border:1px solid #f0d48a}
+footer{text-align:center;color:var(--muted);padding:35px}
+@media(max-width:700px){header h1{font-size:24px}.metric{grid-template-columns:120px 1fr 35px}th,td{font-size:13px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Retail Format Explorer – India</h1>
+  <p>Explore → Compare → Analyse → Apply → Reflect | BBA 5th Semester – Digital and Technology-Driven Retail Management</p>
+</header>
+<nav id="nav"></nav>
+<main>
+<section id="home" class="page active">
+  <div class="hero">
+    <h2>Explore. Compare. Analyse. Understand Indian Retail.</h2>
+    <p class="muted">An interactive classroom learning laboratory for understanding traditional, organised, modern and technology-driven retail formats in India.</p>
+    <div class="grid" style="margin-top:20px">
+      <button class="card format-card" onclick="show('explore')"><h3>📚 Explore</h3><p>Learn characteristics, business models, technology and Indian examples.</p></button>
+      <button class="card format-card" onclick="show('compare')"><h3>📊 Compare</h3><p>Select multiple retail formats and compare them dynamically.</p></button>
+      <button class="card format-card" onclick="show('apply')"><h3>🎯 Analyse & Apply</h3><p>Use scenarios, quizzes and decision tools to test your understanding.</p></button>
+    </div>
+  </div>
+  <div class="card"><h2>Learning Framework</h2><div class="timeline">
+    <div class="stage"><b>1. Learn</b><p>Understand formats and characteristics.</p></div>
+    <div class="stage"><b>2. Compare</b><p>Identify similarities and differences.</p></div>
+    <div class="stage"><b>3. Analyse</b><p>Examine strengths, weaknesses and technology.</p></div>
+    <div class="stage"><b>4. Apply</b><p>Solve realistic retail decisions.</p></div>
+    <div class="stage"><b>5. Reflect</b><p>Justify your managerial conclusions.</p></div>
+  </div></div>
+</section>
+
+<section id="explore" class="page">
+  <div class="card"><h2>Explore Retail Formats</h2><div class="filters">
+    <input id="search" placeholder="Search format, example or technology..." oninput="renderFormats()">
+    <select id="category" onchange="renderFormats()"><option value="">All categories</option><option>Traditional / Unorganised</option><option>Organised Store-Based</option><option>Modern / Technology-Driven</option></select>
+  </div><div id="formatList" class="grid"></div></div>
+  <div id="profile" class="card" style="display:none"></div>
+</section>
+
+<section id="compare" class="page">
+  <div class="card"><h2>Compare Multiple Retail Formats</h2><p class="muted">Select at least two formats. The dashboard updates automatically.</p>
+    <div class="check-grid" id="checks"></div>
+    <div style="margin-top:15px"><button class="btn secondary" onclick="selectAll()">Select All</button> <button class="btn danger" onclick="clearAll()">Clear</button> <button class="btn" onclick="renderComparison()">Compare Selected Formats</button></div>
+  </div>
+  <div id="comparison"></div>
+</section>
+
+<section id="technology" class="page">
+  <div class="card"><h2>Technology Adoption Across Retail Formats</h2><p class="muted">Relative classroom-learning indicators, not audited company metrics.</p><div id="techTable"></div></div>
+</section>
+
+<section id="apply" class="page">
+  <div class="card"><h2>Choose Your Retail Format – What If? Simulator</h2>
+    <p>You have ₹50 lakh to start a retail business in an urban Indian market. Your customers are young professionals who value convenience, technology and fast delivery.</p>
+    <select id="scenarioChoice" style="padding:11px;border:1px solid var(--border);border-radius:8px"><option value="">Choose a format</option></select>
+    <button class="btn" onclick="evaluateChoice()">Evaluate</button>
+    <div id="feedback" style="margin-top:15px"></div>
+  </div>
+  <div class="card"><h2>Quick Quiz</h2><div id="quiz"></div></div>
+</section>
+
+<section id="timeline" class="page">
+  <div class="card"><h2>Evolution of Indian Retail</h2><div class="timeline">
+    <div class="stage"><b>Traditional Retail</b><p>Kirana stores, hawkers, weekly markets and local specialists.</p></div>
+    <div class="stage"><b>Organised Retail</b><p>Supermarkets, hypermarkets, department and specialty stores.</p></div>
+    <div class="stage"><b>Modern Retail</b><p>Malls, discount formats, cash-and-carry and branded retail.</p></div>
+    <div class="stage"><b>E-commerce</b><p>Online marketplaces and direct-to-consumer models.</p></div>
+    <div class="stage"><b>Omnichannel</b><p>Integration of physical and digital customer journeys.</p></div>
+    <div class="stage"><b>Quick Commerce</b><p>Technology-enabled rapid fulfilment through localised inventory.</p></div>
+  </div></div>
+</section>
+
+<section id="reflection" class="page">
+  <div class="card"><h2>Student Reflection</h2>
+    <label>1. Which retail format appears most sustainable and why?</label><textarea id="r1" style="width:100%;min-height:80px;margin:8px 0 15px;padding:10px"></textarea>
+    <label>2. Which format is most technology-driven and why?</label><textarea id="r2" style="width:100%;min-height:80px;margin:8px 0 15px;padding:10px"></textarea>
+    <label>3. Which format do you think will grow fastest in India over the next five years?</label><textarea id="r3" style="width:100%;min-height:80px;margin:8px 0 15px;padding:10px"></textarea>
+    <button class="btn" onclick="saveReflection()">Save Reflection</button><span id="saved" class="good" style="margin-left:12px"></span>
+  </div>
+</section>
+</main>
+<footer>Retail Format Explorer – India | Educational prototype for BBA students</footer>
+
+<script>
+const formats=[
+{name:"Kirana Store",cat:"Traditional / Unorganised",definition:"Small neighbourhood retail outlet serving routine household needs.",size:"Small",variety:"Medium",price:"Medium",convenience:"High",tech:2,personal:"Very High",interaction:"Very High",scale:1,examples:["Local neighbourhood kirana stores"],techs:["Digital payments","POS (increasingly)","Inventory tools (increasingly)"],advantages:["Personalised service","Neighbourhood convenience","Flexible credit/relationships","Low entry barrier","Local market knowledge"],disadvantages:["Limited scale","Limited assortment","Manual processes may remain","Space constraints","High dependence on owner"],target:"Mass-market and neighbourhood customers",business:"Owner-operated, local procurement and relationship-driven retail"},
+{name:"Supermarket",cat:"Organised Store-Based",definition:"Self-service store offering a broad range of grocery and household products.",size:"Medium",variety:"High",price:"Low-Medium",convenience:"High",tech:4,personal:"Medium",interaction:"Medium",scale:4,examples:["DMart","Spencer's","More Retail"],techs:["POS","Digital payments","Loyalty","Inventory analytics","CRM"],advantages:["Broad assortment","Self-service convenience","Standardisation","Efficient procurement","Potential economies of scale"],disadvantages:["Higher operating costs","Inventory complexity","Location dependence","Competition","Less personal interaction"],target:"Mass and middle-income urban/suburban consumers",business:"Organised procurement, store operations and high-volume sales"},
+{name:"Hypermarket",cat:"Organised Store-Based",definition:"Large-format store combining grocery and general merchandise under one roof.",size:"Large",variety:"Very High",price:"Low",convenience:"Medium",tech:4,personal:"Low-Medium",interaction:"Medium",scale:5,examples:["Reliance SMART Bazaar","Large-format organised retail stores"],techs:["POS","Digital payments","Loyalty","Inventory analytics","E-commerce integration"],advantages:["Very wide assortment","One-stop shopping","Volume purchasing","Competitive pricing","Strong scale"],disadvantages:["Large space requirement","High fixed costs","Location dependence","Complex inventory","Longer shopping trips"],target:"Mass-market families and planned shoppers",business:"Large-scale store-based retail with broad assortment"},
+{name:"Department Store",cat:"Organised Store-Based",definition:"Large store organised into departments offering multiple product categories.",size:"Large",variety:"High",price:"Medium-High",convenience:"Medium",tech:4,personal:"Medium",interaction:"Medium",scale:4,examples:["Shoppers Stop","Lifestyle"],techs:["POS","CRM","Loyalty","Digital marketing","Omnichannel integration"],advantages:["Wide categories","Brand assortment","Shopping experience","Cross-selling","Strong brand presentation"],disadvantages:["High operating cost","Complex management","Competition from specialists/e-commerce","Higher prices in some categories","Large space requirement"],target:"Urban and aspirational consumers",business:"Departmental merchandising and brand-led retail"},
+{name:"Convenience Store",cat:"Organised Store-Based",definition:"Small-format store focused on convenient access and frequently purchased products.",size:"Small",variety:"Medium",price:"Medium-High",convenience:"Very High",tech:3,personal:"Medium",interaction:"Medium",scale:3,examples:["Neighbourhood convenience outlets","Petrol-station convenience stores"],techs:["POS","Digital payments","Loyalty","Basic inventory systems"],advantages:["Convenient location","Quick shopping","Extended hours","Frequent-purchase focus","Small footprint"],disadvantages:["Higher prices","Limited assortment","Small space","High rental costs in prime locations","Lower economies of scale"],target:"Time-sensitive urban consumers",business:"High-frequency, convenience-led small-format retail"},
+{name:"Specialty Store",cat:"Organised Store-Based",definition:"Retailer focused on a particular product category with depth of assortment.",size:"Small-Medium",variety:"Low-Medium",price:"Variable",convenience:"Medium",tech:4,personal:"High",interaction:"High",scale:3,examples:["Croma","Reliance Digital","Nykaa stores","Decathlon India"],techs:["POS","CRM","Digital catalogues","E-commerce","Personalisation"],advantages:["Category expertise","Deep assortment","Expert service","Strong positioning","Focused customer experience"],disadvantages:["Category dependence","Demand concentration","Competition from online specialists","Limited cross-category shopping","Potentially higher prices"],target:"Category-focused and informed shoppers",business:"Category depth, expertise and specialised merchandising"},
+{name:"E-commerce",cat:"Modern / Technology-Driven",definition:"Non-store retail in which customers browse, order and pay through digital platforms.",size:"Virtual",variety:"Very High",price:"Variable",convenience:"Very High",tech:5,personal:"High",interaction:"Low",scale:5,examples:["Amazon India","Flipkart","Nykaa"],techs:["Mobile apps","AI","Recommendation engines","Analytics","Digital payments","CRM","Automation"],advantages:["Very wide assortment","24/7 access","High reach","Data-driven personalisation","Scalable"],disadvantages:["Delivery dependence","Returns","Customer acquisition costs","Intense competition","Limited physical experience"],target:"Digitally active consumers across geographies",business:"Platform/catalogue-based digital commerce and fulfilment"},
+{name:"Quick Commerce",cat:"Modern / Technology-Driven",definition:"Digital retail model designed for rapid delivery, typically using local fulfilment or dark-store networks.",size:"Dark Store / Virtual",variety:"Medium",price:"Medium-High",convenience:"Very High",tech:5,personal:"High",interaction:"Low",scale:5,examples:["Blinkit","Zepto","Swiggy Instamart"],techs:["Mobile apps","Real-time inventory","AI","Demand forecasting","Route optimisation","Digital payments","Last-mile technology"],advantages:["Very fast fulfilment","High convenience","Data-driven inventory","Strong urban relevance","Digital customer journey"],disadvantages:["High fulfilment cost","Operational complexity","Limited assortment","Dependence on dense demand","Margin pressure"],target:"Urban, time-sensitive and digitally active consumers",business:"Localised inventory plus app-based ordering and last-mile delivery"},
+{name:"D2C",cat:"Modern / Technology-Driven",definition:"Brand sells directly to consumers through its own digital channels, reducing dependence on traditional intermediaries.",size:"Virtual / Hybrid",variety:"Category-focused",price:"Variable",convenience:"High",tech:5,personal:"High",interaction:"Medium",scale:5,examples:["Indian digitally native brands","Brand-owned online stores"],techs:["E-commerce","CRM","Analytics","Digital advertising","Personalisation","Subscription tools"],advantages:["Direct customer data","Brand control","Personalisation","Potentially better margins","Rapid experimentation"],disadvantages:["Customer acquisition cost","Logistics dependence","Brand-building cost","Returns","Scaling operations"],target:"Digitally engaged brand-specific consumers",business:"Direct digital relationship between brand and consumer"},
+{name:"Omnichannel Retail",cat:"Modern / Technology-Driven",definition:"Integrated retail model connecting physical and digital channels into a unified customer experience.",size:"Hybrid",variety:"High",price:"Variable",convenience:"Very High",tech:5,personal:"High",interaction:"High",scale:5,examples:["Reliance Retail","Croma","Large retailers with integrated store and online channels"],techs:["Unified commerce","CRM","Inventory visibility","Apps","Analytics","Click-and-collect","Personalisation"],advantages:["Integrated experience","Channel flexibility","Better customer data","Inventory visibility","Higher convenience"],disadvantages:["High integration cost","Complex operations","Technology dependence","Data integration challenges","Change-management needs"],target:"Customers using multiple shopping channels",business:"Integrated store + digital ecosystem"}
+];
+
+function show(id){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id));if(id==='explore')renderFormats();if(id==='compare')renderChecks();if(id==='technology')renderTech();if(id==='apply')initApply();window.scrollTo({top:0,behavior:'smooth'})}
+const navItems=[['home','Home'],['explore','Explore Formats'],['compare','Compare'],['technology','Technology'],['timeline','Retail Evolution'],['apply','Simulator & Quiz'],['reflection','Reflection']];
+document.getElementById('nav').innerHTML=navItems.map(x=>`<button data-page="${x[0]}" onclick="show('${x[0]}')">${x[1]}</button>`).join('');
+
+function renderFormats(){let q=(document.getElementById('search')?.value||'').toLowerCase(),c=document.getElementById('category')?.value||'';let a=formats.filter(f=>(!c||f.cat===c)&&JSON.stringify(f).toLowerCase().includes(q));document.getElementById('formatList').innerHTML=a.map(f=>`<div class="card format-card" onclick="profile('${f.name}')"><span class="badge">${f.cat}</span><h3>${f.name}</h3><p>${f.definition}</p><p class="muted"><b>Technology:</b> ${['','Basic','Developing','Advanced','Advanced','Highly Advanced'][f.tech]}</p></div>`).join('')||'<p>No formats found.</p>'}
+function profile(name){let f=formats.find(x=>x.name===name);let p=document.getElementById('profile');p.style.display='block';p.innerHTML=`<h2>${f.name}</h2><span class="badge">${f.cat}</span><p>${f.definition}</p><div class="grid"><div><h3>Characteristics</h3><p>Store/operating size: <b>${f.size}</b><br>Product variety: <b>${f.variety}</b><br>Price positioning: <b>${f.price}</b><br>Convenience: <b>${f.convenience}</b><br>Personalisation: <b>${f.personal}</b><br>Customer interaction: <b>${f.interaction}</b><br>Scalability: <b>${f.scale}/5</b></p></div><div><h3>Business Model</h3><p>${f.business}</p><h3>Target Customer</h3><p>${f.target}</p></div><div><h3>Technology</h3><p>${f.techs.map(t=>`<span class="badge">${t}</span>`).join('')}</p></div></div><div class="grid"><div><h3 class="good">Advantages</h3><ul>${f.advantages.map(x=>`<li>${x}</li>`).join('')}</ul></div><div><h3 class="bad">Disadvantages</h3><ul>${f.disadvantages.map(x=>`<li>${x}</li>`).join('')}</ul></div><div><h3>Indian Examples</h3><ul>${f.examples.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>`;p.scrollIntoView({behavior:'smooth'})}
+function renderChecks(){document.getElementById('checks').innerHTML=formats.map((f,i)=>`<label class="check"><input type="checkbox" value="${i}"> ${f.name}</label>`).join('')}
+function selectAll(){document.querySelectorAll('#checks input').forEach(x=>x.checked=true)}
+function clearAll(){document.querySelectorAll('#checks input').forEach(x=>x.checked=false);document.getElementById('comparison').innerHTML=''}
+function selected(){return [...document.querySelectorAll('#checks input:checked')].map(x=>formats[+x.value])}
+function renderComparison(){let fs=selected(),box=document.getElementById('comparison');if(fs.length<2){box.innerHTML='<div class="card notice">Please select at least two retail formats.</div>';return}
+let rows=[['Store / operating size','size'],['Product variety','variety'],['Price positioning','price'],['Convenience','convenience'],['Personalisation','personal'],['Customer interaction','interaction'],['Scalability','scale']];
+let table='<div class="card"><h2>Comparative Dashboard</h2><div style="overflow:auto"><table><tr><th>Parameter</th>'+fs.map(f=>`<th>${f.name}</th>`).join('')+'</tr>'+rows.map(r=>`<tr><td><b>${r[0]}</b></td>${fs.map(f=>`<td>${r[1]==='scale'?f[r[1]]+'/5':f[r[1]]}</td>`).join('')}</tr>`).join('')+'</table></div></div>';
+table+='<div class="grid">'+fs.map(f=>`<div class="card"><h3>${f.name}</h3><p class="good">Advantages</p><ul>${f.advantages.slice(0,5).map(x=>`<li>${x}</li>`).join('')}</ul><p class="bad">Disadvantages</p><ul>${f.disadvantages.slice(0,5).map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')+'</div>';
+table+='<div class="card"><h2>Technology Adoption</h2>'+fs.map(f=>`<div class="metric"><b>${f.name}</b><div class="bar"><span style="width:${f.tech*20}%"></span></div><b>${f.tech}/5</b></div>`).join('')+'</div>';
+table+='<div class="card"><h2>Selected Indian Examples</h2>'+fs.map(f=>`<p><b>${f.name}:</b> ${f.examples.join(', ')}</p>`).join('')+'</div>';
+box.innerHTML=table}
+function renderTech(){document.getElementById('techTable').innerHTML='<table><tr><th>Format</th><th>Digitalisation</th><th>Key technologies</th></tr>'+formats.map(f=>`<tr><td><b>${f.name}</b></td><td>${['','Basic','Developing','Advanced','Advanced','Highly Advanced'][f.tech]}</td><td>${f.techs.join(', ')}</td></tr>`).join('')+'</table>'}
+function initApply(){let s=document.getElementById('scenarioChoice');if(s.options.length===1)s.innerHTML='<option value="">Choose a format</option>'+formats.map(f=>`<option value="${f.name}">${f.name}</option>`).join('');document.getElementById('quiz').innerHTML=`<p><b>A customer orders groceries through an app and receives them rapidly from a nearby fulfilment location. Which format is most closely associated with this model?</b></p>${['Supermarket','Department Store','Quick Commerce','Factory Outlet'].map(x=>`<button class="quiz-option" onclick="answer('${x}')">${x}</button>`).join('')}<div id="quizResult"></div>`}
+function evaluateChoice(){let n=document.getElementById('scenarioChoice').value,f=formats.find(x=>x.name===n),out=document.getElementById('feedback');if(!f){out.innerHTML='<div class="notice">Please select a format.</div>';return}let score=(f.tech>=5?2:0)+(f.convenience==='Very High'?2:1)+(f.scale>=5?2:0);let verdict=score>=5?'Excellent Choice':score>=3?'Good Choice':'Reconsider';out.innerHTML=`<div class="card"><h3>${verdict}</h3><p><b>${f.name}</b> scores well because of ${f.convenience.toLowerCase()} convenience, ${f.tech>=5?'high technology intensity':'moderate technology intensity'} and ${f.scale>=5?'strong':'moderate'} scalability.</p><p><b>Think critically:</b> also consider investment, competition, fulfilment economics and the exact target market before making a final managerial decision.</p></div>`}
+function answer(x){document.getElementById('quizResult').innerHTML=x==='Quick Commerce'?'<p class="good">Correct. Quick Commerce uses app-based ordering and localised fulfilment to support rapid delivery.</p>':'<p class="bad">Not quite. Think about the combination of digital ordering, local inventory and rapid last-mile fulfilment.</p>'}
+function saveReflection(){localStorage.setItem('retailReflection',JSON.stringify([r1.value,r2.value,r3.value]));document.getElementById('saved').textContent='Saved on this device.'}
+renderFormats();renderChecks();renderTech();initApply();
+</script>
+</body>
+</html>
